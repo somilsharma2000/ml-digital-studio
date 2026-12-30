@@ -204,3 +204,43 @@ footer h4{margin-bottom:14px}
 header.scrolled{background:rgba(251,247,239,.96)!important;color:#221D17!important;backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(34,29,23,.1)}
 header.scrolled nav a,header.scrolled .wordmark,header.scrolled .mono,header.scrolled .burger{color:#221D17!important;text-shadow:none!important}
 header.scrolled .btn-gold{color:#fff!important}
+
+/* === visual defect fix 20261231c === */
+/* sharp editorial corners */
+.card .ph,.cta-banner,.mosaic>div,.why .ph,.masonry figure,.page-hero{border-radius:3px}
+.mosaic>div,.why .ph{overflow:hidden}
+/* card titles never wrap */
+.card h3{font-size:clamp(16px,1.55vw,20px);letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card:hover h3{letter-spacing:.12em}
+/* films portrait thumbs, heads intact, single small corner play */
+.film-cards{grid-template-columns:repeat(4,1fr)}
+.film-cards .ph{aspect-ratio:4/5}
+.film-cards .ph img{object-position:50% 22%}
+.play{left:14px;bottom:14px}.play i{width:36px;height:36px;font-size:12px;background:rgba(20,16,12,.62);color:#fff}
+@media(max-width:900px){.film-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.film-cards{grid-template-columns:1fr 1fr;gap:16px}.card h3{font-size:15px}}
+/* CTA readable: dark scrim + solid gold button */
+.cta-banner img{filter:brightness(.72) saturate(1.02) sepia(.08)}
+.cta-banner::after{background:linear-gradient(90deg,rgba(14,11,8,.86) 0%,rgba(14,11,8,.62) 46%,rgba(14,11,8,.18) 78%)}
+.cta-banner h2,.cta-banner p{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.cta-banner .btn-gold-o{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:500}
+.cta-banner .btn-gold-o:hover{background:#a37a38;color:#fff}
+/* B&W band wide, faces intact */
+.bwband{height:min(66vh,620px);max-height:620px}
+.bwband img{object-position:72% 34%;filter:grayscale(1) contrast(1.05)}
+/* hero deterministic + subtle Ken Burns + tagline contrast */
+.slide img{transform:scale(1.08)}
+.slide.on img{animation:kenburnsC 8.5s cubic-bezier(.22,1,.36,1) both}
+@keyframes kenburnsC{from{transform:scale(1.08)}to{transform:scale(1.01)}}
+.hero::after{background:linear-gradient(to bottom,rgba(12,9,6,.58),transparent 26%,transparent 48%,rgba(12,9,6,.72))}
+.hero-tag{text-shadow:0 2px 10px rgba(0,0,0,.75),0 4px 34px rgba(0,0,0,.65)}
+/* header transparent at top + nav scrim */
+header:not(.scrolled){background:linear-gradient(to bottom,rgba(12,9,6,.42),transparent)}
+header:not(.on-dark):not(.scrolled){background:none}
+nav a{text-shadow:0 1px 8px rgba(0,0,0,.65),0 2px 22px rgba(0,0,0,.45)}
+header.scrolled nav a{text-shadow:none}
+/* WhatsApp smaller muted */
+.wa-float{width:40px;height:40px;background:#2F8F57;opacity:.94;box-shadow:0 4px 14px rgba(0,0,0,.22);right:16px;bottom:16px}
+.wa-float svg{width:20px;height:20px}
+.wa-float:hover{opacity:1}
+@media(prefers-reduced-motion:reduce){.slide.on img{animation:none}.slide img{transform:none}}
