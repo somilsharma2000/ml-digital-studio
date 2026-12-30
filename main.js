@@ -18,7 +18,7 @@ try{
   var reveals=[].slice.call(document.querySelectorAll('.reveal'));
   function revealAll(){reveals.forEach(function(el){el.classList.add('in');});}
   if(reveals.length&&'IntersectionObserver' in window&&!reduced){
-    document.documentElement.classList.add('js-reveal');
+    /* js-reveal hiding removed: content always visible */
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
     },{threshold:0.08,rootMargin:'0px 0px -4% 0px'});
