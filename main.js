@@ -5,7 +5,7 @@ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').ma
 try{
   var slides=[].slice.call(document.querySelectorAll('.slide')),si=0,heroTimer=null;
   function nextSlide(){if(slides.length<2)return;slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on');}
-  function startHero(){if(slides.length>1&&!reduced&&!heroTimer)heroTimer=setInterval(nextSlide,6000);}
+  function startHero(){if(slides.length>1&&!reduced&&!heroTimer)heroTimer=setInterval(nextSlide,5500);}
   function stopHero(){if(heroTimer){clearInterval(heroTimer);heroTimer=null;}}
   slides.forEach(function(el,i){el.classList.toggle('on',i===0);});si=0;startHero();
   var heroEl=document.querySelector('.hero');
