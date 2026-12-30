@@ -244,3 +244,77 @@ header.scrolled nav a{text-shadow:none}
 .wa-float svg{width:20px;height:20px}
 .wa-float:hover{opacity:1}
 @media(prefers-reduced-motion:reduce){.slide.on img{animation:none}.slide img{transform:none}}
+
+/* === mobile 390 design pass 20261231d === */
+@media(max-width:640px){
+ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+ body{font-size:16px;line-height:1.7;overflow-x:clip}
+ section{padding:64px 0}
+ .wrap,.wide{padding:0 20px}
+ h1{font-size:38px;line-height:1.12}h2{font-size:32px;line-height:1.15}h3{font-size:21px}
+ .eyebrow{font-size:11px;letter-spacing:.26em}
+ /* header/burger tap targets */
+ .hbar{padding:14px 20px}
+ .wordmark{font-size:15px;letter-spacing:.14em}
+ .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:24px}
+ nav.open{gap:8px;padding:80px 24px}
+ nav.open a{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;font-size:20px}
+ nav.open .btn-gold{margin-top:16px;padding:14px 30px}
+ /* hero phone */
+ .hero{height:92svh;min-height:520px}
+ .hero-tag{bottom:12vh;font-size:23px;line-height:1.45;padding:0 28px}
+ .page-hero{height:68svh;min-height:420px}
+ .page-hero .cap{bottom:7vh}
+ .page-hero .cap p{font-size:19px}
+ /* intro/mosaic 2-col */
+ .intro p{font-size:16px}
+ .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:190px;gap:4px}
+ .bwband{height:46vh;min-height:300px}
+ .bwband img{object-position:68% 32%}
+ /* split head + cards 1-col */
+ .split-head{grid-template-columns:1fr;gap:14px;margin-bottom:36px}
+ .cards{grid-template-columns:1fr;gap:36px}
+ .card .ph{aspect-ratio:4/5}
+ .card h3{font-size:18px;margin-top:14px}
+ .more{margin-top:40px}
+ .btn-pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 36px}
+ /* films stack 1-col portrait */
+ .film-cards{grid-template-columns:1fr;gap:36px}
+ .film-cards .ph{aspect-ratio:4/5}
+ /* why stack */
+ .why{grid-template-columns:1fr;gap:44px}
+ .why .ph{aspect-ratio:4/3}
+ /* CTA phone */
+ .cta-banner{padding:84px 22px;text-align:center}
+ .cta-banner::after{background:linear-gradient(to top,rgba(14,11,8,.88),rgba(14,11,8,.45) 65%,rgba(14,11,8,.2))}
+ .cta-banner h2{font-size:34px}
+ .cta-banner p{font-size:19px}
+ .cta-banner .btn-gold-o{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 34px}
+ /* footer stack */
+ footer{padding:52px 0 0}
+ .fgrid{grid-template-columns:1fr;gap:34px}
+ footer li a{display:inline-flex;align-items:center;min-height:44px}
+ .fbottom{font-size:14px;padding:18px 12px}
+ /* forms/details/grids */
+ .contact-grid,.grid9,.details{grid-template-columns:1fr}
+ .grid9 div{padding:26px 22px}
+ input,select,textarea{font-size:16px;min-height:48px}
+ summary{min-height:48px;display:flex;align-items:center}
+ .masonry{columns:2;column-gap:8px}
+ .masonry figure{margin-bottom:8px}
+ .light-hero{padding:130px 0 56px}
+ /* whatsapp tap target, clear of content */
+ .wa-float{width:46px;height:46px;right:16px;bottom:16px}
+ .wa-float svg{width:23px;height:23px}
+ /* smooth performance: compositor-only motion, no hover scale jank */
+ .card:hover .ph img,.mosaic>div:hover img,.why>div:hover .ph img{transform:none}
+ .slide img{will-change:opacity}
+ img{content-visibility:auto}
+}
+@media(max-width:400px){
+ .wordmark{font-size:14px;letter-spacing:.11em}
+ .hero-tag{font-size:21px;padding:0 22px}
+ h2{font-size:30px}
+ .mosaic{grid-auto-rows:172px}
+ .wrap,.wide{padding:0 18px}
+}
