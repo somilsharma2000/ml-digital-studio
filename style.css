@@ -114,3 +114,52 @@ nav a,.btn-gold,.btn-pill,.btn-gold-o,.link-arrow,footer li a{transition:color .
 .lb img{animation:lbIn .5s cubic-bezier(.22,1,.36,1)}
 @keyframes lbIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){header,.hero-tag,.slide.on img,.lb img{animation:none}.slide img{transform:none}.bwband img{transform:none}*{transition:none!important}}
+
+/* === defect-fix pass === */
+html,body{overflow-x:clip;max-width:100%}
+body{font-family:'Jost',Helvetica,sans-serif;font-size:17px;line-height:1.75;color:#444;background:#FBF7EF}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#221D17}
+h2{font-size:clamp(34px,4vw,54px)} .tagline{text-transform:none;letter-spacing:0;font-style:italic}
+.intro{max-width:680px}.intro p{color:#444}
+section:has(.intro){padding:50px 0}
+.gold-rule{width:64px;height:1px;background:var(--gold);margin:34px auto 0}
+header{position:fixed;transition:background .45s ease,box-shadow .45s ease,backdrop-filter .45s ease;animation:none}
+header.scrolled{background:rgba(251,247,239,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(34,29,23,.08);color:#221D17}
+header.scrolled nav a,header.scrolled .wordmark,header.scrolled .mono{color:#221D17}
+header.scrolled .btn-gold{color:#fff}
+.logo{gap:14px}.mono{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;letter-spacing:.12em;color:#fff;border:1px solid currentColor;padding:2px 8px 0;line-height:1.15}
+.wordmark{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:#fff;white-space:nowrap}
+header:not(.on-dark) .mono,header:not(.on-dark) .wordmark{color:#221D17}
+nav a{opacity:1;text-shadow:0 1px 10px rgba(0,0,0,.35)} header.scrolled nav a{text-shadow:none}
+.hero::after{background:linear-gradient(to bottom,rgba(12,9,6,.55),transparent 28%,transparent 55%,rgba(12,9,6,.62));pointer-events:none}
+.slide{transition:opacity 1.6s cubic-bezier(.22,1,.36,1)}
+.hero-tag{animation:heroTag .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes heroTag{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mosaic{grid-template-columns:repeat(3,1fr);grid-auto-rows:340px;gap:6px}
+.mosaic>div{overflow:hidden}.mosaic img{filter:saturate(1.02) contrast(1.02) sepia(.08)}
+img{filter:saturate(1.02) contrast(1.02) sepia(.07)}
+.bwband{height:64vh}.bwband img{filter:grayscale(1) contrast(1.05);transform:none}
+.film-cards{grid-template-columns:repeat(2,1fr)}
+.film-cards .ph{aspect-ratio:16/9}
+.play{inset:auto;left:16px;bottom:16px}
+.play i{width:40px;height:40px;font-size:13px;background:rgba(20,16,12,.55);backdrop-filter:blur(4px)}
+.card .ph,.why .ph,.mosaic>div{transition:box-shadow .6s ease}
+.card:hover .ph,.why>div:hover .ph,.mosaic>div:hover{box-shadow:0 18px 44px rgba(34,29,23,.18)}
+.card .ph img,.mosaic img,.why .ph img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.card:hover .ph img,.mosaic>div:hover img,.why>div:hover .ph img{transform:scale(1.05)}
+.card h3{font-size:24px;letter-spacing:.14em}
+.cta-banner{padding:130px 24px}
+.cta-banner img{filter:brightness(.78) saturate(1.02) sepia(.08)}
+.cta-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,10,.78) 0%,rgba(18,14,10,.45) 48%,transparent 78%)}
+.cta-banner>*{z-index:2}.cta-banner{text-align:left;padding-left:8%}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+footer{background:#F6EFE3}
+footer li{font-size:15px;line-height:1.9;color:#555}
+.flogo{display:flex;align-items:center;gap:14px}.flogo .mono,.flogo .wordmark{color:#221D17}
+.fbrand p{font-size:15px}
+.wa-float{width:48px;height:48px}.wa-float svg{width:25px;height:25px}
+.split-head p,.why p,details p,.grid9 p{color:#444;font-size:17px}
+@media(max-width:900px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:260px}.film-cards{grid-template-columns:1fr}}
+@media(max-width:640px){.mosaic{grid-auto-rows:200px}.wordmark{font-size:16px;letter-spacing:.14em}.mono{font-size:22px}.cta-banner{padding:90px 24px;text-align:center}.cta-banner::after{background:rgba(18,14,10,.55)}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.slide{transition:none}.hero-tag{animation:none}}
