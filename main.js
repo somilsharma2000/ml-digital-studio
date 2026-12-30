@@ -60,13 +60,35 @@ try{
     });
   }
 }catch(e){}
-/* Enquiry form -> WhatsApp */
+/* Analytics hooks: GA4-ready dataLayer events, no fake ID */
 try{
-  var form=document.querySelector('#enquiry');
-  if(form)form.onsubmit=function(e){
-    e.preventDefault();var d=new FormData(form);
-    var msg='Hello ML Digital Studio, I would like to check my date.%0AName: '+encodeURIComponent(d.get('name')||'')+'%0APhone: '+encodeURIComponent(d.get('phone')||'')+'%0ADate: '+encodeURIComponent(d.get('date')||'')+'%0AService: '+encodeURIComponent(d.get('service')||'')+'%0AMessage: '+encodeURIComponent(d.get('message')||'');
-    window.open('https://wa.me/919783779421?text='+msg,'_blank');
-  };
+  window.dataLayer=window.dataLayer||[];
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('[data-track]'):null;
+    if(a)window.dataLayer.push({event:a.getAttribute('data-track'),page:location.pathname,href:a.getAttribute('href')||''});
+  });
+}catch(e){}
+/* Enquiry form -> WhatsApp (validation + honeypot + time-trap) */
+try{
+  var form=document.querySelector('#enquiry'),formOpenedAt=Date.now();
+  if(form){
+    var dateInput=form.querySelector('input[name="date"]');
+    if(dateInput)dateInput.min=new Date().toISOString().split('T')[0];
+    form.onsubmit=function(e){
+      e.preventDefault();
+      var d=new FormData(form);
+      if(d.get('website'))return; /* honeypot: bot filled hidden field */
+      if(Date.now()-formOpenedAt<2500)return; /* time-trap: too fast = bot */
+      var name=(d.get('name')||'').toString().trim();
+      var phone=(d.get('phone')||'').toString().replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+      var date=(d.get('date')||'').toString();
+      if(name.length<2){alert('Please enter your name.');return;}
+      if(!/^[6-9]\d{9}$/.test(phone)){alert('Please enter a valid 10-digit mobile number.');return;}
+      if(!date||date<new Date().toISOString().split('T')[0]){alert('Please choose a future wedding date.');return;}
+      var lines=['Hello ML Digital Studio, I would like to check my date.','Name: '+name,'Phone: '+phone,'Date: '+date,'Service: '+(d.get('service')||''),'Venue & functions: '+(d.get('message')||'')];
+      window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'enquiry_submit',service:d.get('service')||'',page:location.pathname});
+      window.open('https://wa.me/919783779421?text='+encodeURIComponent(lines.join('\n')),'_blank');
+    };
+  }
 }catch(e){}
 })();
