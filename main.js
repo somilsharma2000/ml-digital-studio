@@ -1,8 +1,10 @@
 
 const slides=document.querySelectorAll('.slide');let si=0;
-if(slides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on')},5200);
+if(slides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on')},6000);
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el)});
+// subtle parallax B&W band
+const bw=document.querySelector('.bwband img');if(bw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const r=bw.parentElement.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bw.style.transform=`scale(1.12) translateY(${p*-28}px)`;tick=false})},{passive:true})}
 const bg=document.querySelector('.burger'),nv=document.querySelector('nav');
 if(bg)bg.onclick=()=>nv.classList.toggle('open');
 // lightbox
