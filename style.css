@@ -417,3 +417,5 @@ footer h4{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.
 .slide img{object-position:50% 28%}
 .cta-banner,.btn-gold,.btn-gold-o,.btn-pill{border-radius:2px!important}
 header.on-dark .hbar{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+
+.cta-banner.reveal{transform:none!important}.cta-sec{padding-top:40px}.bwband img{object-position:50% 28%!important}
