@@ -412,3 +412,8 @@ footer h4{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.
  .socials a{width:44px;height:44px}
 }
 @media(prefers-reduced-motion:reduce){.slide.on img{animation:none}.slide{transition:none}}
+
+/* photo placement fix h */
+.slide img{object-position:50% 28%}
+.cta-banner,.btn-gold,.btn-gold-o,.btn-pill{border-radius:2px!important}
+header.on-dark .hbar{text-shadow:0 1px 12px rgba(0,0,0,.6)}
